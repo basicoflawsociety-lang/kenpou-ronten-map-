@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>現代社会問題と憲法｜論点マップ＋各論PHASE 完全拡張版</title>
+<style>
+  :root{
+    --bg:#020406;
+    --panel:#081018;
+    --panel2:#0d1722;
+    --line:#35f2ff;
+    --line-soft:rgba(53,242,255,.35);
+    --line2:#ff8c00;
+    --line2-soft:rgba(255,140,0,.35);
+    --green:#7dffb3;
+    --red:#ff5b5b;
+    --yellow:#ffd36b;
+    --text:#ebf6ff;
+    --muted:#96aec3;
+    --shadow-cyan:0 0 10px rgba(53,242,255,.25),0 0 28px rgba(53,242,255,.12);
+    --shadow-orange:0 0 10px rgba(255,140,0,.2),0 0 24px rgba(255,140,0,.1);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    width:100%;
+    height:100%;
+    margin:0;
+    overflow:hidden;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 50% 50%, rgba(53,242,255,.08) 0%, rgba(53,242,255,.03) 18%, transparent 34%),
+      radial-gradient(circle at 15% 20%, rgba(255,140,0,.08) 0%, transparent 24%),
+      radial-gradient(circle at 85% 80%, rgba(125,255,179,.05) 0%, transparent 22%),
+      linear-gradient(180deg, #020406 0%, #071019 50%, #020406 100%);
+    font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.16;
+    background:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:30px 30px, 30px 30px;
+    mix-blend-mode:screen;
+  }
+
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.05;
+    background:repeating-linear-gradient(
+      180deg,
+      rgba(255,255,255,.22) 0px,
+      rgba(255,255,255,.22) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+    animation:scanNoise 8s linear infinite;
+  }
+
+  @keyframes scanNoise{
+    0%{ transform:translateY(-6%); }
+    100%{ transform:translateY(6%); }
+  }
+
+  .app{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+  }
+
+  .system-top{
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:78px;
+    z-index:40;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:12px;
+    padding:10px 18px;
+    background:linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,.08));
+    border-bottom:1px solid rgba(53,242,255,.16);
+  }
+
+  .sys-side{
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.45;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+
+  .sys-side.right{ text-align:right; }
+
+  .system-title{
+    min-width:min(920px, 84vw);
+    padding:10px 18px 11px;
+    text-align:center;
+    border:1px solid rgba(53,242,255,.5);
+    background:linear-gradient(180deg, rgba(11,19,30,.92), rgba(7,12,20,.84));
+    clip-path:polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+    box-shadow:var(--shadow-cyan), inset 0 0 20px rgba(255,255,255,.02);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .system-title::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, transparent, rgba(53,242,255,.12), transparent);
+    transform:translateX(-100%);
+    animation:titleSweep 4s linear infinite;
+  }
+
+  @keyframes titleSweep{
+    0%{ transform:translateX(-120%); }
+    100%{ transform:translateX(120%); }
+  }
+
+  .system-title h1{
+    margin:0;
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:.14em;
+    text-shadow:0 0 12px rgba(53,242,255,.24);
+  }
+
+  .system-title .sub{
+    margin-top:5px;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:.12em;
+  }
+
+  .screen{
+    position:absolute;
+    inset:78px 0 0 0;
+    padding:12px 16px 16px;
+    transition:opacity .24s ease, transform .24s ease;
+  }
+
+  .screen.hidden{
+    opacity:0;
+    pointer-events:none;
+    transform:scale(.985);
+  }
+
+  .frame{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    border:1px solid rgba(53,242,255,.24);
+    background:
+      radial-gradient(circle at 50% 50%, rgba(53,242,255,.04), transparent 36%),
+      linear-gradient(180deg, rgba(9,14,22,.85), rgba(3,7,12,.95));
+    box-shadow:
+      inset 0 0 42px rgba(53,242,255,.05),
+      inset 0 0 120px rgba(0,0,0,.55),
+      0 0 26px rgba(0,0,0,.4);
+  }
+
+  .phase-label{
+    position:absolute;
+    top:12px;
+    left:14px;
+    z-index:4;
+    padding:7px 12px 6px;
+    border-left:3px solid var(--line2);
+    background:rgba(255,140,0,.08);
+    color:#ffd7a8;
+    font-size:12px;
+    letter-spacing:.18em;
+  }
+
+  .map-hint,
+  .detail-hint,
+  .mode-hint{
+    position:absolute;
+    right:14px;
+    bottom:12px;
+    z-index:4;
+    padding:9px 12px;
+    background:rgba(8,14,21,.84);
+    border:1px solid rgba(53,242,255,.2);
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:.08em;
+  }
+
+  .crosshair-h,
+  .crosshair-v{
+    position:absolute;
+    z-index:1;
+    pointer-events:none;
+    opacity:.16;
+  }
+
+  .crosshair-h{
+    top:50%;
+    left:0;
+    right:0;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(53,242,255,.7), transparent);
+  }
+
+  .crosshair-v{
+    left:50%;
+    top:0;
+    bottom:0;
+    width:1px;
+    background:linear-gradient(180deg, transparent, rgba(53,242,255,.7), transparent);
+  }
+
+  .sector-label{
+    position:absolute;
+    z-index:2;
+    font-size:10px;
+    color:rgba(157,180,199,.72);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    pointer-events:none;
+  }
+
+  .sector-label.s1{ top:8%; left:48%; }
+  .sector-label.s2{ top:24%; right:9%; }
+  .sector-label.s3{ top:58%; right:7%; }
+  .sector-label.s4{ bottom:10%; left:48%; }
+  .sector-label.s5{ top:58%; left:8%; }
+  .sector-label.s6{ top:24%; left:7%; }
+
+  .map-svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+  }
+
+  .ring-main{
+    fill:none;
+    stroke:rgba(53,242,255,.2);
+    stroke-width:1.7;
+  }
+
+  .ring-sub{
+    fill:none;
+    stroke:rgba(255,140,0,.18);
+    stroke-width:1.2;
+    stroke-dasharray:8 8;
+  }
+
+  .ring-pulse{
+    fill:none;
+    stroke:rgba(53,242,255,.1);
+    stroke-width:3;
+    transform-origin:center;
+    animation:ringPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes ringPulse{
+    0%,100%{ opacity:.22; transform:scale(1); }
+    50%{ opacity:.42; transform:scale(1.03); }
+  }
+
+  .connector{
+    fill:none;
+    stroke:rgba(53,242,255,.52);
+    stroke-width:2;
+    filter:drop-shadow(0 0 4px rgba(53,242,255,.22));
+  }
+
+  .connector.secondary{
+    stroke:rgba(255,140,0,.28);
+    stroke-width:1.2;
+    stroke-dasharray:5 7;
+  }
+
+  .connector.green{
+    stroke:rgba(125,255,179,.35);
+    stroke-width:1.3;
+    stroke-dasharray:4 6;
+  }
+
+  .radar-arc{
+    fill:none;
+    stroke:rgba(53,242,255,.08);
+    stroke-width:8;
+  }
+
+  .sweep{
+    fill:none;
+    stroke:rgba(53,242,255,.35);
+    stroke-width:2.2;
+    stroke-linecap:round;
+    transform-origin:50px 50px;
+    animation:sweepRotate 6s linear infinite;
+  }
+
+  @keyframes sweepRotate{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+  }
+
+  .node,
+  .center-node{
+    position:absolute;
+    z-index:4;
+    border:none;
+    cursor:pointer;
+    color:var(--text);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, filter .18s ease;
+  }
+
+  .node:hover,
+  .center-node:hover{
+    transform:translate(-50%,-50%) scale(1.035);
+    filter:brightness(1.06);
+  }
+
+  .center-node{
+    left:50%;
+    top:50%;
+    width:min(18vw, 260px);
+    height:min(18vw, 260px);
+    min-width:205px;
+    min-height:205px;
+    max-width:260px;
+    max-height:260px;
+    transform:translate(-50%,-50%);
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    clip-path:polygon(16% 0, 84% 0, 100% 16%, 100% 84%, 84% 100%, 16% 100%, 0 84%, 0 16%);
+    border:2px solid rgba(53,242,255,.72);
+    background:
+      radial-gradient(circle at 50% 44%, rgba(53,242,255,.18), rgba(8,14,24,.95) 58%),
+      linear-gradient(180deg, rgba(9,16,27,.98), rgba(6,10,18,.98));
+    box-shadow:
+      0 0 18px rgba(53,242,255,.2),
+      0 0 44px rgba(53,242,255,.08),
+      inset 0 0 26px rgba(255,255,255,.03);
+  }
+
+  .center-node::before{
+    content:"";
+    position:absolute;
+    inset:8px;
+    border:1px solid rgba(255,140,0,.18);
+    clip-path:polygon(16% 0, 84% 0, 100% 16%, 100% 84%, 84% 100%, 16% 100%, 0 84%, 0 16%);
+    pointer-events:none;
+  }
+
+  .center-node .label-top{
+    font-size:11px;
+    color:var(--line2);
+    letter-spacing:.18em;
+    margin-bottom:6px;
+  }
+
+  .center-node .title{
+    font-size:22px;
+    font-weight:800;
+    line-height:1.35;
+    letter-spacing:.08em;
+  }
+
+  .center-node .sub{
+    margin-top:8px;
+    font-size:11px;
+    line-height:1.5;
+    color:var(--muted);
+  }
+
+  .node{
+    width:min(14.2vw, 198px);
+    min-width:144px;
+    max-width:198px;
+    min-height:84px;
+    padding:10px 11px 9px;
+    text-align:left;
+    transform:translate(-50%,-50%);
+    clip-path:polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
+    border:1px solid rgba(53,242,255,.45);
+    background:linear-gradient(180deg, rgba(12,20,31,.95), rgba(8,12,19,.95));
+    box-shadow:0 0 14px rgba(53,242,255,.09), inset 0 0 12px rgba(255,255,255,.018);
+  }
+
+  .node::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, transparent, rgba(53,242,255,.08), transparent);
+    transform:translateX(-120%);
+    transition:transform .35s ease;
+    pointer-events:none;
+  }
+
+  .node:hover::before{ transform:translateX(120%); }
+
+  .node .num{
+    font-size:10px;
+    color:var(--line2);
+    letter-spacing:.18em;
+    margin-bottom:4px;
+    text-transform:uppercase;
+  }
+
+  .node .title{
+    font-size:14px;
+    font-weight:700;
+    line-height:1.35;
+    margin-bottom:4px;
+  }
+
+  .node .article{
+    font-size:10px;
+    color:var(--muted);
+    line-height:1.45;
+  }
+
+  .node .tag{
+    display:inline-block;
+    margin-top:6px;
+    padding:2px 6px;
+    font-size:9px;
+    color:#cbffe0;
+    border:1px solid rgba(125,255,179,.3);
+    background:rgba(125,255,179,.06);
+    letter-spacing:.08em;
+  }
+
+  .node.active{
+    border-color:rgba(255,140,0,.82);
+    box-shadow:
+      0 0 18px rgba(255,140,0,.18),
+      0 0 34px rgba(255,140,0,.08),
+      inset 0 0 14px rgba(255,255,255,.03);
+  }
+
+  .node.new-right{
+    border-color:rgba(125,255,179,.44);
+    box-shadow:0 0 15px rgba(125,255,179,.08), inset 0 0 12px rgba(255,255,255,.018);
+  }
+
+  .node.new-right .num{ color:var(--green); }
+  .node.new-right .tag{
+    color:#d8ffe7;
+    border-color:rgba(53,242,255,.25);
+    background:rgba(53,242,255,.05);
+  }
+
+  .node[data-key="freedom"]{ left:50%; top:13%; }
+  .node[data-key="privacy"]{ left:74%; top:24%; }
+  .node[data-key="equality"]{ left:82%; top:50%; }
+  .node[data-key="welfare"]{ left:74%; top:76%; }
+  .node[data-key="peace"]{ left:26%; top:76%; }
+  .node[data-key="governance"]{ left:18%; top:50%; }
+  .node[data-key="environment"]{ left:26%; top:24%; }
+  .node[data-key="rightToKnow"]{ left:50%; top:88%; }
+
+  .overlay{
+    position:absolute;
+    inset:0;
+    z-index:60;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(circle at center, rgba(53,242,255,.08), rgba(0,0,0,.78) 58%),
+      rgba(0,0,0,.72);
+    backdrop-filter:blur(6px);
+  }
+
+  .overlay.show{
+    display:flex;
+    animation:overlayIn .18s ease;
+  }
+
+  @keyframes overlayIn{
+    from{ opacity:0; }
+    to{ opacity:1; }
+  }
+
+  .overlay-panel{
+    width:min(1080px, 92vw);
+    max-height:min(88vh, 790px);
+    display:grid;
+    grid-template-rows:auto auto minmax(0,1fr) auto;
+    overflow:hidden;
+    position:relative;
+    background:linear-gradient(180deg, rgba(10,17,27,.985), rgba(5,10,16,.985));
+    border:1px solid rgba(53,242,255,.44);
+    clip-path:polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% calc(100% - 24px), calc(100% - 24px) 100%, 24px 100%, 0 calc(100% - 24px), 0 24px);
+    box-shadow:
+      0 0 30px rgba(53,242,255,.12),
+      0 0 90px rgba(0,0,0,.58),
+      inset 0 0 30px rgba(255,255,255,.02);
+  }
+
+  .overlay-head{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding:14px 18px 10px;
+    border-bottom:1px solid rgba(53,242,255,.18);
+    background:linear-gradient(180deg, rgba(53,242,255,.06), rgba(255,255,255,0));
+  }
+
+  .overlay-head-left .sys{
+    font-size:11px;
+    color:var(--line2);
+    letter-spacing:.18em;
+    margin-bottom:5px;
+  }
+
+  .overlay-head-left h2{
+    margin:0;
+    font-size:29px;
+    letter-spacing:.05em;
+  }
+
+  .overlay-head-left .article{
+    margin-top:6px;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  .status-box{
+    min-width:220px;
+    text-align:right;
+    font-size:11px;
+    line-height:1.75;
+    color:var(--muted);
+    letter-spacing:.06em;
+  }
+
+  .summary-bar{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:12px;
+    padding:12px 18px;
+    border-bottom:1px solid rgba(53,242,255,.12);
+  }
+
+  .summary-card,
+  .issue-card{
+    min-height:86px;
+    padding:12px 14px;
+    background:linear-gradient(180deg, rgba(15,25,38,.9), rgba(9,15,23,.9));
+    border:1px solid rgba(53,242,255,.16);
+  }
+
+  .card-label{
+    margin-bottom:6px;
+    font-size:10px;
+    color:var(--line2);
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+
+  .card-text{
+    font-size:14px;
+    line-height:1.78;
+    color:var(--text);
+  }
+
+  .overlay-body{
+    min-height:0;
+    overflow:auto;
+    padding:16px 18px 18px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:14px;
+  }
+
+  .detail-block{
+    min-height:170px;
+    padding:14px 14px 12px;
+    background:linear-gradient(180deg, rgba(13,21,33,.95), rgba(8,13,20,.95));
+    border:1px solid rgba(53,242,255,.14);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .detail-block h3{
+    margin:0 0 10px;
+    font-size:15px;
+    color:#dffcff;
+    letter-spacing:.05em;
+    border-left:3px solid var(--line);
+    padding-left:8px;
+  }
+
+  .detail-block ul{
+    margin:0;
+    padding-left:18px;
+  }
+
+  .detail-block li{
+    margin:0 0 8px;
+    font-size:14px;
+    line-height:1.72;
+    color:#dce8f5;
+  }
+
+  .overlay-foot{
+    padding:12px 18px 16px;
+    border-top:1px solid rgba(53,242,255,.12);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    background:linear-gradient(0deg, rgba(53,242,255,.04), rgba(255,255,255,0));
+  }
+
+  .foot-note{
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.03em;
+  }
+
+  .btns{ display:flex; gap:10px; flex-wrap:wrap; }
+
+  .btn,
+  .mode-btn,
+  .gate-btn,
+  .mini-btn{
+    appearance:none;
+    border:none;
+    cursor:pointer;
+    color:var(--text);
+    background:linear-gradient(180deg, rgba(17,28,42,.96), rgba(9,16,25,.96));
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+
+  .btn{
+    padding:10px 18px;
+    font-size:13px;
+    letter-spacing:.08em;
+    border:1px solid rgba(53,242,255,.34);
+    clip-path:polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  }
+
+  .btn:hover,
+  .mode-btn:hover,
+  .gate-btn:hover,
+  .mini-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 0 16px rgba(53,242,255,.16);
+  }
+
+  .btn.back{ border-color:rgba(255,140,0,.48); color:#ffd9ad; }
+  .btn.next{ border-color:rgba(125,255,179,.48); color:#d6ffe4; }
+
+  .detail-layout{
+    position:absolute;
+    inset:54px 18px 82px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto auto minmax(0,1fr);
+    gap:16px;
+    z-index:3;
+  }
+
+  .detail-head-wide{
+    grid-column:1 / -1;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:14px;
+    align-items:stretch;
+  }
+
+  .detail-title-box,
+  .detail-status-box,
+  .mode-gate-box{
+    padding:14px 16px;
+    background:linear-gradient(180deg, rgba(12,21,32,.94), rgba(7,12,19,.94));
+    border:1px solid rgba(53,242,255,.18);
+    box-shadow:inset 0 0 24px rgba(255,255,255,.02);
+  }
+
+  .detail-title-box{ min-height:106px; }
+  .detail-status-box{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.8;
+    letter-spacing:.04em;
+    min-height:106px;
+  }
+
+  .detail-title-box .sys{
+    font-size:11px;
+    color:var(--line2);
+    letter-spacing:.18em;
+    margin-bottom:6px;
+  }
+
+  .detail-title-box h2{
+    margin:0;
+    font-size:30px;
+    letter-spacing:.05em;
+  }
+
+  .detail-title-box .article{
+    margin-top:7px;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  .mode-gate-box{
+    grid-column:1 / -1;
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0,1fr));
+    gap:12px;
+    align-items:stretch;
+  }
+
+  .mode-card{
+    min-height:78px;
+    padding:12px;
+    border:1px solid rgba(53,242,255,.14);
+    background:linear-gradient(180deg, rgba(13,21,33,.92), rgba(8,13,20,.92));
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:8px;
+  }
+
+  .mode-card .m-title{
+    font-size:12px;
+    color:#dffcff;
+    letter-spacing:.08em;
+  }
+
+  .mode-card .m-sub{
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+
+  .mode-btn{
+    padding:9px 10px;
+    font-size:12px;
+    letter-spacing:.08em;
+    border:1px solid rgba(125,255,179,.36);
+    clip-path:polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  }
+
+  .detail-col{
+    min-height:0;
+    display:grid;
+    grid-template-rows:1fr 1fr;
+    gap:16px;
+  }
+
+  .panel{
+    min-height:0;
+    overflow:auto;
+    background:linear-gradient(180deg, rgba(13,21,33,.96), rgba(7,12,18,.96));
+    border:1px solid rgba(53,242,255,.16);
+    padding:14px;
+    position:relative;
+  }
+
+  .panel h3{
+    margin:0 0 10px;
+    font-size:15px;
+    color:#dffcff;
+    border-left:3px solid var(--line);
+    padding-left:8px;
+    letter-spacing:.04em;
+  }
+
+  .panel p{
+    margin:0 0 10px;
+    font-size:14px;
+    line-height:1.8;
+    color:#dce8f5;
+  }
+
+  .panel ul{
+    margin:0;
+    padding-left:18px;
+  }
+
+  .panel li{
+    margin:0 0 8px;
+    font-size:14px;
+    line-height:1.72;
+    color:#dce8f5;
+  }
+
+  .law-links{
+    display:grid;
+    gap:8px;
+  }
+
+  .law-chip{
+    padding:9px 11px;
+    border:1px solid rgba(255,140,0,.28);
+    background:rgba(255,140,0,.06);
+    font-size:13px;
+    color:#ffe4c4;
+    cursor:pointer;
+  }
+
+  .law-chip:hover{
+    box-shadow:0 0 12px rgba(255,140,0,.14);
+    border-color:rgba(255,140,0,.44);
+  }
+
+  .case-card{
+    padding:10px 11px;
+    margin-bottom:9px;
+    border:1px solid rgba(53,242,255,.18);
+    background:rgba(53,242,255,.04);
+  }
+
+  .case-name{
+    font-size:14px;
+    font-weight:700;
+    color:#eafcff;
+    margin-bottom:5px;
+  }
+
+  .case-point{
+    font-size:13px;
+    line-height:1.7;
+    color:#d1dfed;
+  }
+
+  .bottom-nav{
+    position:absolute;
+    left:18px;
+    right:18px;
+    bottom:14px;
+    z-index:5;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+  }
+
+  .bottom-note{
+    flex:1;
+    min-width:0;
+    padding:10px 12px;
+    background:rgba(8,14,21,.84);
+    border:1px solid rgba(53,242,255,.14);
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+  }
+
+  .gate-btn{
+    padding:11px 18px;
+    font-size:13px;
+    letter-spacing:.12em;
+    border:1px solid rgba(125,255,179,.42);
+    clip-path:polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+    box-shadow:0 0 18px rgba(125,255,179,.08);
+    white-space:nowrap;
+  }
+
+  .mode-screen-layout{
+    position:absolute;
+    inset:54px 18px 82px;
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr);
+    gap:16px;
+    z-index:3;
+  }
+
+  .mode-header{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:14px;
+  }
+
+  .mode-header-box,
+  .mode-side-box{
+    padding:14px 16px;
+    background:linear-gradient(180deg, rgba(12,21,32,.94), rgba(7,12,19,.94));
+    border:1px solid rgba(53,242,255,.18);
+  }
+
+  .mode-header-box .sys{
+    font-size:11px;
+    color:var(--line2);
+    letter-spacing:.18em;
+    margin-bottom:6px;
+  }
+
+  .mode-header-box h2{
+    margin:0;
+    font-size:28px;
+  }
+
+  .mode-header-box .article{
+    margin-top:6px;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  .mode-side-box{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.8;
+  }
+
+  .mode-content{
+    min-height:0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+
+  .mode-panel{
+    min-height:0;
+    overflow:auto;
+    background:linear-gradient(180deg, rgba(13,21,33,.96), rgba(7,12,18,.96));
+    border:1px solid rgba(53,242,255,.16);
+    padding:14px;
+    position:relative;
+  }
+
+  .mode-panel h3{
+    margin:0 0 10px;
+    font-size:15px;
+    color:#dffcff;
+    border-left:3px solid var(--line);
+    padding-left:8px;
+    letter-spacing:.04em;
+  }
+
+  .route-step,
+  .compare-card,
+  .magi-card{
+    padding:11px 12px;
+    margin-bottom:10px;
+    border:1px solid rgba(53,242,255,.16);
+    background:rgba(53,242,255,.04);
+  }
+
+  .route-step .r-title,
+  .compare-card .c-title,
+  .magi-card .g-title{
+    font-size:14px;
+    font-weight:700;
+    color:#edfcff;
+    margin-bottom:6px;
+  }
+
+  .route-step .r-body,
+  .compare-card .c-body,
+  .magi-card .g-body{
+    font-size:13px;
+    line-height:1.72;
+    color:#d5e3f0;
+  }
+
+  .mini-pop{
+    position:absolute;
+    z-index:80;
+    width:min(360px, 38vw);
+    max-width:360px;
+    padding:12px 13px;
+    background:linear-gradient(180deg, rgba(15,24,36,.98), rgba(8,12,19,.98));
+    border:1px solid rgba(255,140,0,.42);
+    box-shadow:0 0 18px rgba(255,140,0,.12), 0 0 40px rgba(0,0,0,.4);
+    display:none;
+  }
+
+  .mini-pop.show{ display:block; }
+
+  .mini-pop .mp-title{
+    font-size:12px;
+    color:var(--line2);
+    letter-spacing:.14em;
+    margin-bottom:8px;
+  }
+
+  .mini-pop .mp-body{
+    font-size:13px;
+    line-height:1.7;
+    color:#e4eef8;
+  }
+
+  .mini-btn{
+    padding:8px 12px;
+    margin-top:10px;
+    border:1px solid rgba(53,242,255,.34);
+    clip-path:polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+    font-size:11px;
+    letter-spacing:.08em;
+  }
+
+  .alert-flash{
+    position:absolute;
+    inset:0;
+    z-index:70;
+    pointer-events:none;
+    opacity:0;
+    background:
+      linear-gradient(90deg, transparent, rgba(255,140,0,.08), transparent),
+      radial-gradient(circle at center, rgba(53,242,255,.08), transparent 45%);
+  }
+
+  .alert-flash.run{ animation:flashRun .45s ease; }
+
+  @keyframes flashRun{
+    0%{ opacity:0; }
+    25%{ opacity:.95; }
+    100%{ opacity:0; }
+  }
+
+  @media (max-width:1200px){
+    .mode-gate-box{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  }
+
+  @media (max-width:1100px){
+    .system-title h1{ font-size:21px; }
+    .node{ width:min(16vw, 180px); min-width:132px; }
+    .center-node{
+      width:min(22vw, 235px);
+      height:min(22vw, 235px);
+      min-width:185px;
+      min-height:185px;
+    }
+    .center-node .title{ font-size:19px; }
+  }
+
+  @media (max-width:980px){
+    .summary-bar,
+    .grid,
+    .detail-layout,
+    .detail-head-wide,
+    .mode-header,
+    .mode-content{
+      grid-template-columns:1fr;
+    }
+
+    .detail-layout{
+      grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr);
+      inset:54px 14px 90px;
+    }
+
+    .detail-col{
+      grid-template-rows:minmax(220px,1fr) minmax(220px,1fr);
+    }
+
+    .mode-screen-layout{
+      inset:54px 14px 90px;
+    }
+
+    .mode-gate-box{ grid-template-columns:1fr; }
+
+    .bottom-nav{
+      flex-direction:column;
+      align-items:stretch;
+    }
+
+    .mini-pop{
+      width:min(92vw, 360px);
+      left:16px !important;
+      right:16px;
+    }
+  }
+
+  @media (max-width:860px){
+    .system-top{
+      grid-template-columns:1fr;
+      height:auto;
+      padding:8px 10px 10px;
+    }
+
+    .sys-side.right{ text-align:left; }
+    .system-title{ min-width:auto; width:100%; }
+    .screen{ inset:110px 0 0 0; }
+  }
+/* ===== モーダル追加 START ===== */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.75);
+  z-index:10000;
+}
+.modal.show{
+  display:flex;
+}
+
+.modal-content{
+  width:min(900px,90vw);
+  max-height:80vh;
+  overflow:auto;
+  background:#081018;
+  border:1px solid rgba(53,242,255,.4);
+  padding:20px;
+  color:#fff;
+}
+/* ===== モーダル追加 END ===== */
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="alert-flash" id="alertFlash"></div>
+
+  <header class="system-top">
+    <div class="sys-side">
+      MAGI LEGAL ANALYSIS SYSTEM<br>
+      MODE : ISSUE MAP / DETAIL / SPECIAL MODES
+    </div>
+    <div class="system-title">
+      <h1>現代社会問題と憲法　論点マップ＋各論PHASE</h1>
+      <div class="sub">論点相互接続ライン削除版／各モード独立表示・非干渉設計</div>
+    </div>
+    <div class="sys-side right">
+      STATUS : ACTIVE<br>
+      LINE MODE : REMOVED
+    </div>
+  </header>
+
+  <section class="screen" id="mapScreen">
+    <div class="frame">
+      <div class="phase-label">PHASE 01 : ISSUE MAP ONLY / EXPANDED RIGHTS LAYER</div>
+      <div class="map-hint">各ノードをクリック → 詳細オーバーレイ ／ Next PHASEで各論PHASEへ移行</div>
+
+      <div class="crosshair-h"></div>
+      <div class="crosshair-v"></div>
+
+      <div class="sector-label s1">Expression Zone</div>
+      <div class="sector-label s2">Privacy Zone</div>
+      <div class="sector-label s3">Equality / Welfare Zone</div>
+      <div class="sector-label s4">New Rights Layer</div>
+      <div class="sector-label s5">Governance Zone</div>
+      <div class="sector-label s6">Environment / Peace Zone</div>
+
+      <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <circle class="ring-main" cx="50" cy="50" r="25"></circle>
+        <circle class="ring-sub" cx="50" cy="50" r="34"></circle>
+        <circle class="ring-pulse" cx="50" cy="50" r="18"></circle>
+
+        <path class="radar-arc" d="M50 15 A35 35 0 1 1 49.9 15"></path>
+        <path class="sweep" d="M50 50 L50 15"></path>
+
+        <path class="connector" d="M50 50 L50 17"></path>
+        <path class="connector" d="M50 50 L71 27"></path>
+        <path class="connector" d="M50 50 L79 50"></path>
+        <path class="connector" d="M50 50 L71 73"></path>
+        <path class="connector" d="M50 50 L29 73"></path>
+        <path class="connector" d="M50 50 L21 50"></path>
+        <path class="connector green" d="M50 50 L29 27"></path>
+        <path class="connector green" d="M50 50 L50 85"></path>
+
+        <path class="connector secondary" d="M50 17 L71 27"></path>
+        <path class="connector secondary" d="M71 27 L79 50"></path>
+        <path class="connector secondary" d="M79 50 L71 73"></path>
+        <path class="connector secondary" d="M71 73 L50 85"></path>
+        <path class="connector secondary" d="M50 85 L29 73"></path>
+        <path class="connector secondary" d="M29 73 L21 50"></path>
+        <path class="connector secondary" d="M21 50 L29 27"></path>
+        <path class="connector secondary" d="M29 27 L50 17"></path>
+      </svg>
+
+      <button class="center-node" data-key="core">
+        <div class="label-top">CORE CONSTITUTIONAL FIELD</div>
+        <div class="title">現代社会問題と<br>日本国憲法</div>
+        <div class="sub">自由・平等・安全・福祉・統治に加え、新しい人権の層を接続する中心ノードである。</div>
+      </button>
+
+      <button class="node" data-key="freedom">
+        <div class="num">Issue 01</div>
+        <div class="title">精神的自由・表現の自由</div>
+        <div class="article">憲法21条／SNS・検閲・誤情報</div>
+        <div class="tag">Digital Speech</div>
+      </button>
+
+      <button class="node" data-key="privacy">
+        <div class="num">Issue 02</div>
+        <div class="title">プライバシー権・自己決定権</div>
+        <div class="article">憲法13条／監視・個人情報・生き方</div>
+        <div class="tag">Personal Autonomy</div>
+      </button>
+
+      <button class="node" data-key="equality">
+        <div class="num">Issue 03</div>
+        <div class="title">平等権</div>
+        <div class="article">憲法14条／LGBTQ+・格差・選挙</div>
+        <div class="tag">Equality</div>
+      </button>
+
+      <button class="node" data-key="welfare">
+        <div class="num">Issue 04</div>
+        <div class="title">生存権と社会保障</div>
+        <div class="article">憲法25条／貧困・孤立・デジタル格差</div>
+        <div class="tag">Social Security</div>
+      </button>
+
+      <button class="node" data-key="peace">
+        <div class="num">Issue 05</div>
+        <div class="title">平和主義</div>
+        <div class="article">憲法9条／自衛隊・安保法制・反撃能力</div>
+        <div class="tag">Security / Peace</div>
+      </button>
+
+      <button class="node" data-key="governance">
+        <div class="num">Issue 06</div>
+        <div class="title">統治機構・緊急事態</div>
+        <div class="article">第4章〜第8章・92条／緊急事態・合区</div>
+        <div class="tag">Governance</div>
+      </button>
+
+      <button class="node new-right" data-key="environment">
+        <div class="num">New Right 01</div>
+        <div class="title">環境権</div>
+        <div class="article">13条・25条由来／公害・気候変動・生活環境</div>
+        <div class="tag">Emerging Right</div>
+      </button>
+
+      <button class="node new-right" data-key="rightToKnow">
+        <div class="num">New Right 02</div>
+        <div class="title">知る権利</div>
+        <div class="article">21条由来／情報公開・報道・民主的統制</div>
+        <div class="tag">Access to Information</div>
+      </button>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="detailScreen">
+    <div class="frame">
+      <div class="phase-label" id="detailPhaseLabel">PHASE 02 : DETAIL ANALYSIS</div>
+      <div class="detail-hint">この画面は独立した各論PHASEである。下部ボタンでマップへ戻る。</div>
+      <div class="crosshair-h"></div>
+      <div class="crosshair-v"></div>
+
+      <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <circle class="ring-main" cx="50" cy="50" r="38"></circle>
+        <circle class="ring-sub" cx="50" cy="50" r="30"></circle>
+        <circle class="ring-pulse" cx="50" cy="50" r="20"></circle>
+        <path class="radar-arc" d="M50 12 A38 38 0 1 1 49.9 12"></path>
+        <path class="sweep" d="M50 50 L50 12"></path>
+      </svg>
+
+      <div class="detail-layout">
+        <div class="detail-head-wide">
+          <div class="detail-title-box">
+            <div class="sys" id="dSys">DETAIL NODE ANALYSIS</div>
+            <h2 id="dTitle">各論タイトル</h2>
+            <div class="article" id="dArticle">条文リンク</div>
+          </div>
+          <div class="detail-status-box" id="dStatus"></div>
+        </div>
+
+        <div class="mode-gate-box">
+          <div class="mode-card">
+            <div class="m-title">論証ルート表示</div>
+            <div class="m-sub">要件→基準→適用→結論の流れを独立画面で整理する。</div>
+            <button class="mode-btn" data-mode="route">ROUTE PHASE</button>
+          </div>
+          <div class="mode-card">
+            <div class="m-title">判例比較モード</div>
+            <div class="m-sub">関連判例を複数並列し、射程・判断枠組みを比較する。</div>
+            <button class="mode-btn" data-mode="compare">CASE COMPARE</button>
+          </div>
+          <div class="mode-card">
+            <div class="m-title">MAGI三分割評価</div>
+            <div class="m-sub">権利保障・公共利益・制度運用の三系統で評価する。</div>
+            <button class="mode-btn" data-mode="magi">MAGI EVAL</button>
+          </div>
+          <div class="mode-card">
+            <div class="m-title">条文ミニポップアップ</div>
+            <div class="m-sub">条文リンクをクリックし、簡潔な解説を局所表示する。</div>
+            <button class="mode-btn" data-mode="article">ARTICLE GUIDE</button>
+          </div>
+        </div>
+
+        <div class="detail-col">
+          <div class="panel">
+            <h3>関連判例・代表的事例</h3>
+            <div id="dCases"></div>
+          </div>
+
+          <div class="panel">
+            <h3>主要対立説・理論対立</h3>
+            <ul id="dConflicts"></ul>
+          </div>
+        </div>
+
+        <div class="detail-col">
+          <div class="panel">
+            <h3>条文リンク・関連規範</h3>
+            <div class="law-links" id="dLaws"></div>
+          </div>
+
+          <div class="panel">
+            <h3>論点整理・授業用チェック</h3>
+            <p id="dOverview"></p>
+            <ul id="dChecks"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="bottom-note" id="bottomNote"></div>
+        <button class="gate-btn" id="mapBackBtn">MAPへ戻る</button>
+      </div>
+
+      <div class="mini-pop" id="miniPop">
+        <div class="mp-title" id="miniPopTitle">ARTICLE POP</div>
+        <div class="mp-body" id="miniPopBody"></div>
+        <button class="mini-btn" id="miniPopClose">CLOSE POP</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="modeScreen">
+    <div class="frame">
+      <div class="phase-label" id="modePhaseLabel">PHASE 03 : MODE SCREEN</div>
+      <div class="mode-hint">各モードは独立画面として表示される。下部操作で各論PHASEへ戻る。</div>
+      <div class="crosshair-h"></div>
+      <div class="crosshair-v"></div>
+
+      <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <circle class="ring-main" cx="50" cy="50" r="38"></circle>
+        <circle class="ring-sub" cx="50" cy="50" r="24"></circle>
+        <circle class="ring-pulse" cx="50" cy="50" r="14"></circle>
+        <path class="radar-arc" d="M50 12 A38 38 0 1 1 49.9 12"></path>
+        <path class="sweep" d="M50 50 L80 50"></path>
+      </svg>
+
+      <div class="mode-screen-layout">
+        <div class="mode-header">
+          <div class="mode-header-box">
+            <div class="sys" id="mSys">MODE SCREEN</div>
+            <h2 id="mTitle">モードタイトル</h2>
+            <div class="article" id="mArticle">対象論点</div>
+          </div>
+          <div class="mode-side-box" id="mStatus"></div>
+        </div>
+
+        <div class="mode-content">
+          <div class="mode-panel">
+            <h3 id="mLeftTitle">LEFT</h3>
+            <div id="mLeftBody"></div>
+          </div>
+          <div class="mode-panel">
+            <h3 id="mRightTitle">RIGHT</h3>
+            <div id="mRightBody"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="bottom-note" id="modeBottomNote">このモード画面は、各論PHASEと独立して表示される。</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="gate-btn" id="modeBackDetailBtn">各論PHASEへ戻る</button>
+          <button class="gate-btn" id="modeBackMapBtn">MAPへ戻る</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="overlay" id="overlay">
+    <div class="overlay-panel">
+      <div class="overlay-head">
+        <div class="overlay-head-left">
+          <div class="sys" id="ovSys">ANALYSIS NODE</div>
+          <h2 id="ovTitle">タイトル</h2>
+          <div class="article" id="ovArticle">条文情報</div>
+        </div>
+        <div class="status-box">
+          <div>STATUS : OPEN</div>
+          <div>DISPLAY : NODE SUMMARY PANEL</div>
+          <div>TRANSITION : NEXT PHASE ENABLED</div>
+        </div>
+      </div>
+
+      <div class="summary-bar">
+        <div class="summary-card">
+          <div class="card-label">Overview</div>
+          <div class="card-text" id="ovOverview"></div>
+        </div>
+        <div class="issue-card">
+          <div class="card-label">Constitutional Question</div>
+          <div class="card-text" id="ovQuestion"></div>
+        </div>
+      </div>
+
+      <div class="overlay-body">
+        <div class="grid">
+          <div class="detail-block">
+            <h3>主要論点</h3>
+            <ul id="ovPoints"></ul>
+          </div>
+          <div class="detail-block">
+            <h3>対立の焦点</h3>
+            <ul id="ovConflicts"></ul>
+          </div>
+          <div class="detail-block">
+            <h3>検討キーワード</h3>
+            <ul id="ovKeywords"></ul>
+          </div>
+          <div class="detail-block">
+            <h3>授業での問い</h3>
+            <ul id="ovClass"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay-foot">
+        <div class="foot-note" id="ovFoot">詳細確認後、Backで論点マップへ戻る。</div>
+        <div class="btns">
+          <button class="btn back" id="backBtn">Back</button>
+          <button class="btn next" id="nextBtn">Next PHASE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const issueData = {
+  core: {
+    sys: "CORE FIELD / CONSTITUTIONAL MATRIX",
+    title: "現代社会問題と日本国憲法",
+    article: "全体統合ノード／自由・平等・福祉・安全保障・統治・新しい人権",
+    overview: "現代社会では、デジタル化、価値観の多様化、格差拡大、安全保障環境の変容、気候変動などにより、憲法上の権利と統治構造が新たな文脈で再解釈されている。各論点は独立ではなく、相互に接続している。",
+    question: "現代的課題に対応するために、既存の憲法解釈を柔軟化すべきか、それとも立憲主義の歯止めを維持すべきか。",
+    points: [
+      "表現・プライバシー・平等・福祉・平和・統治の各論点は相互に影響する。",
+      "新しい人権は、明文規定がなくても13条・21条・25条などから導かれ得る。",
+      "現代憲法問題は、権利保障と公共利益の調整問題として現れる。"
+    ],
+    conflicts: [
+      "柔軟な解釈適応 vs 憲法の安定性",
+      "個人の自由保障 vs 国家・社会の安全と秩序",
+      "政策判断の尊重 vs 司法審査の統制"
+    ],
+    keywords: ["立憲主義","新しい人権","デジタル社会","公共の福祉","司法審査","制度設計"],
+    classq: [
+      "現代社会問題は、憲法改正ではなく解釈で対応可能か。",
+      "新しい人権の承認はどこまで裁判所に委ねられるべきか。",
+      "各権利の衝突を調整する基準は何か。"
+    ],
+    foot: "中心ノードは、各論点を横断的に比較し、権利相互の緊張関係を考察するための基点である。",
+    detailCases: [
+      { name:"統合比較事例", point:"SNS規制、個人情報保護、同性婚、生存権、安保法制、緊急事態条項、環境権、知る権利を横断して、憲法が現代課題へどう応答するかを比較する。" }
+    ],
+    detailConflicts: [
+      "解釈による適応を重視する立場",
+      "明文主義・改正手続重視の立場",
+      "司法積極主義と司法消極主義の対立",
+      "権利拡張と制度安定性確保の調整"
+    ],
+    laws: [
+      "憲法13条：個人の尊重・幸福追求権",
+      "憲法14条：法の下の平等",
+      "憲法21条：表現の自由・検閲禁止",
+      "憲法25条：生存権",
+      "憲法9条：平和主義",
+      "憲法92条：地方自治"
+    ],
+    lawPopups: {
+      "憲法13条：個人の尊重・幸福追求権":"人格的自律の基礎条文であり、プライバシー権や自己決定権、新しい人権の導出根拠として機能する。",
+      "憲法14条：法の下の平等":"不合理な差別的取扱いを禁止し、近年は実質的平等の観点が重視される。",
+      "憲法21条：表現の自由・検閲禁止":"表現の自由だけでなく、知る権利や報道の自由の基礎にもなる。",
+      "憲法25条：生存権":"最低限度の生活保障を国家に要請する根拠であり、福祉国家原理の中核である。",
+      "憲法9条：平和主義":"戦争放棄・戦力不保持・交戦権否認を定め、安全保障解釈の中心となる。",
+      "憲法92条：地方自治":"地方自治の本旨を保障し、中央集権への歯止めとして機能する。"
+    },
+    checks: [
+      "権利と公共利益の衝突構造を説明できるか。",
+      "新しい人権の導出根拠を説明できるか。",
+      "各論点に共通する立憲主義上の歯止めを抽出できるか。"
+    ],
+    route: [
+      { title:"出発点", body:"現代的課題を、既存条文と新しい人権論のどちらから把握するかを定める。" },
+      { title:"審査基準設定", body:"権利の重要性、制約態様、制度目的を踏まえ、厳格度を調整する。" },
+      { title:"具体的適用", body:"各個別論点で、立法裁量・行政裁量・司法審査の範囲を当てはめる。" },
+      { title:"結論", body:"柔軟解釈を認める場合でも、立憲主義的歯止めを明示する必要がある。" }
+    ],
+    compare: [
+      { title:"統合比較", body:"個別判例というより、各領域で裁判所がどこまで憲法価値を現代化して読むかを比較する。" },
+      { title:"焦点", body:"明文性の強い権利は強く審査されやすく、新しい人権は13条等を媒介に構成される傾向がある。" }
+    ],
+    magi: [
+      { title:"MELCHIOR / 権利保障", body:"個人の自由・尊厳・情報アクセス・平等保障をどこまで厚く見るか。" },
+      { title:"BALTHASAR / 公共利益", body:"安全、秩序、財政、行政効率、環境保全など共同体利益との調整。" },
+      { title:"CASPER / 制度運用", body:"裁判所がどこまで介入可能か、立法・行政との役割分担をどう設計するか。" }
+    ]
+  },
+
+  freedom: {
+    sys: "ISSUE 01 / ARTICLE 21",
+    title: "精神的自由・表現の自由",
+    article: "憲法21条　集会・結社・表現の自由、検閲の禁止、通信の秘密",
+    overview: "デジタル社会では、表現の自由が拡大した一方、SNS上の誹謗中傷、違法情報、フェイクニュース、プラットフォームによる削除判断が深刻な憲法問題を生む。",
+    question: "有害情報規制は、表現の自由の必要な制約か、それとも過剰規制による萎縮効果を招くのか。",
+    points: [
+      "SNS上の誹謗中傷と名誉・プライバシー保護の調整。",
+      "児童ポルノ・海賊版サイトのブロッキングが検閲に当たるか。",
+      "誤情報対策と民主主義の前提となる自由な情報流通の両立。"
+    ],
+    conflicts: [
+      "自由な言論市場の維持 vs 有害情報の排除",
+      "事後救済中心主義 vs 事前遮断の必要性",
+      "国家規制 vs プラットフォームの自主規制"
+    ],
+    keywords: ["検閲禁止","通信の秘密","知る権利","名誉権","萎縮効果","情報流通"],
+    classq: [
+      "SNS企業による削除判断は、憲法上どのように位置づけるべきか。",
+      "フェイクニュース規制は、真実の国家決定につながらないか。",
+      "表現の自由は嫌悪される言論も含めて保障すべきか。"
+    ],
+    foot: "21条の保障は民主主義の基盤であるが、人格権侵害への救済と常に緊張関係に立つ。",
+    detailCases: [
+      { name:"チャタレー事件", point:"猥褻表現規制と表現の自由の限界が争われた代表例である。" },
+      { name:"北方ジャーナル事件", point:"出版差止めと名誉保護の関係、事前抑制の厳格な扱いが問題となった。" },
+      { name:"博多駅テレビフィルム提出命令事件", point:"報道の自由と取材活動の自由の憲法上の位置づけを考える素材である。" }
+    ],
+    detailConflicts: [
+      "表現の自由優越的地位説を強くとる立場",
+      "人格権保護や社会的被害抑止を重視する立場",
+      "私人間でも実質的に表現の自由保障を考慮すべきとする立場",
+      "プラットフォーム規制を私法・行政法で処理すべきとする立場"
+    ],
+    laws: [
+      "憲法21条：表現の自由・検閲禁止・通信の秘密",
+      "憲法13条：名誉・プライバシーなど人格的利益の基礎",
+      "プロバイダ責任制限法：発信者情報開示・削除対応",
+      "情報流通プラットフォーム対策関連の政策論"
+    ],
+    lawPopups: {
+      "憲法21条：表現の自由・検閲禁止・通信の秘密":"表現の自由は民主政の基礎であり、事前抑制には特に強い警戒が向けられる。",
+      "憲法13条：名誉・プライバシーなど人格的利益の基礎":"表現が他者の人格権を侵害する場合、13条的利益との調整が必要となる。",
+      "プロバイダ責任制限法：発信者情報開示・削除対応":"ネット上の権利侵害に対する削除や発信者情報開示の制度を定める。",
+      "情報流通プラットフォーム対策関連の政策論":"行政法・私法・自主規制を組み合わせてSNS空間をどう統制するかが争点である。"
+    },
+    checks: [
+      "事前抑制と事後規制の違いを説明できるか。",
+      "SNS削除判断に憲法の価値をどう接続するか整理できるか。",
+      "誤情報対策が萎縮効果を生まない条件を検討できるか。"
+    ],
+    route: [
+      { title:"要件設定", body:"問題となる表現が政治的言論か、商業的表現か、猥褻・名誉侵害かを切り分ける。" },
+      { title:"基準選択", body:"事前抑制か事後規制か、内容中立か内容規制かを見て、審査の厳格度を定める。" },
+      { title:"適用", body:"規制目的の必要性と手段の過剰性を検討し、萎縮効果の有無も確認する。" },
+      { title:"結論", body:"表現の自由を厚く保障しつつ、人格権侵害への救済手段を別途整える方向で結論づける。" }
+    ],
+    compare: [
+      { title:"チャタレー事件", body:"猥褻性判断を通じて、表現の自由にも限界があることを示す。" },
+      { title:"北方ジャーナル事件", body:"出版差止めという事前抑制に対し、極めて慎重な姿勢が示される。" },
+      { title:"博多駅テレビフィルム提出命令事件", body:"報道の自由を重要視しつつも、刑事司法との関係で絶対保障ではないことを示す。" }
+    ],
+    magi: [
+      { title:"MELCHIOR / 権利保障", body:"政治的言論や報道の自由を最優先に保護する視点である。" },
+      { title:"BALTHASAR / 公共利益", body:"名誉侵害、違法情報、誤情報拡散への対処を要請する視点である。" },
+      { title:"CASPER / 制度運用", body:"国家規制ではなく、事後救済や透明なプラットフォーム運用を重視する視点である。" }
+    ]
+  },
+
+  privacy: {
+    sys: "ISSUE 02 / ARTICLE 13",
+    title: "プライバシー権・自己決定権",
+    article: "憲法13条　個人の尊重、幸福追求権",
+    overview: "プライバシー権と自己決定権は、データ社会において中心的人権となる。顔認証、防犯カメラ、GPS捜査、行政データ連携は、利便性と引き換えに私的領域の縮減をもたらし得る。",
+    question: "利便・安全のための情報収集は、どの水準を超えると個人の尊厳と自己決定を侵害するのか。",
+    points: [
+      "マイナンバー、顔認証、ビッグデータ活用と個人情報保護。",
+      "街頭防犯カメラやGPS捜査の適法性。",
+      "尊厳死、安楽死、選択的夫婦別姓など生き方の選択の憲法的位置づけ。"
+    ],
+    conflicts: [
+      "安全と効率性の追求 vs 私的領域の不可侵",
+      "行政の合理化 vs 目的外利用リスク",
+      "個人の生き方の選択 vs 制度的・社会的価値"
+    ],
+    keywords: ["幸福追求権","自己情報コントロール","監視社会","顔認証","GPS捜査","自己決定権"],
+    classq: [
+      "監視技術の普及は、自由な人格形成にどのような影響を与えるか。",
+      "自己決定権はどこまで広く認められるべきか。",
+      "本人同意があればデータ活用は常に正当化されるか。"
+    ],
+    foot: "13条は抽象的であるがゆえに、現代社会に応じた新しい人権保障の源泉となる。",
+    detailCases: [
+      { name:"宴のあと事件", point:"私生活の公開とプライバシー保護を考える古典的素材である。" },
+      { name:"住基ネット訴訟（最高裁）", point:"行政による個人情報の一元管理と13条上の保護の程度が争点となった。" },
+      { name:"GPS捜査判決（最高裁）", point:"継続的位置情報取得に対する令状主義の要請が明確に論じられた。" }
+    ],
+    detailConflicts: [
+      "プライバシー権を消極的自由として理解する立場",
+      "自己情報コントロール権まで広く認める立場",
+      "自己決定権を人格的自律一般へ広げる立場",
+      "13条から導く権利の範囲は限定すべきとする立場"
+    ],
+    laws: [
+      "憲法13条：個人の尊重・幸福追求権",
+      "憲法35条：住居等の不可侵・令状主義との連関",
+      "個人情報保護法：個人データの取扱いルール",
+      "マイナンバー法：番号利用と保護の制度"
+    ],
+    lawPopups: {
+      "憲法13条：個人の尊重・幸福追求権":"人格的自律の一般根拠として、プライバシー権・自己決定権の導出に用いられる。",
+      "憲法35条：住居等の不可侵・令状主義との連関":"捜査機関による情報収集に対する手続的統制を支える。",
+      "個人情報保護法：個人データの取扱いルール":"目的外利用の制限や本人関与の仕組みを定める。",
+      "マイナンバー法：番号利用と保護の制度":"行政の効率化と情報集中リスクの調整が重要となる。"
+    },
+    checks: [
+      "自己情報コントロール権をどこまで認めるか整理できるか。",
+      "監視技術と自由な人格形成の関係を説明できるか。",
+      "自己決定権の限界を、他者利益や制度維持との関係で検討できるか。"
+    ],
+    route: [
+      { title:"問題設定", body:"情報取得か情報利用か、生き方の選択制約かを分類する。" },
+      { title:"権利構成", body:"プライバシー権、自己情報コントロール権、自己決定権のどこに位置づけるかを定める。" },
+      { title:"審査", body:"目的の正当性、必要性、代替手段、本人関与の程度を検討する。" },
+      { title:"結論", body:"人格的自律を不当に冷却させる制度は、13条上問題が大きいと整理する。" }
+    ],
+    compare: [
+      { title:"宴のあと事件", body:"私生活公開による侵害を民事法的に把握した古典例である。" },
+      { title:"住基ネット訴訟", body:"情報の一元管理自体は直ちに違憲ではないとの慎重姿勢が見られる。" },
+      { title:"GPS捜査判決", body:"継続的追跡は強い手続統制を要するとし、監視技術への警戒が表れる。" }
+    ],
+    magi: [
+      { title:"MELCHIOR / 権利保障", body:"個人の私的領域と人格的自律を厚く保障する視点である。" },
+      { title:"BALTHASAR / 公共利益", body:"防犯、行政効率、公共安全の必要性を強調する視点である。" },
+      { title:"CASPER / 制度運用", body:"同意、第三者監督、令状主義、ログ管理など制度設計で調整する視点である。" }
+    ]
+  },
+
+  equality: {
+    sys: "ISSUE 03 / ARTICLE 14",
+    title: "平等権",
+    article: "憲法14条　法の下の平等",
+    overview: "現代の平等権論では、形式的平等では足りず、現実の不利益構造を踏まえた実質的平等の実現が問われる。",
+    question: "差異を無視して同一取扱いをすることは、本当に平等なのか。",
+    points: [
+      "LGBTQ+の法的権利、とりわけ同性婚や性自認に基づく施設利用。",
+      "ジェンダーギャップ是正とクオータ制などの積極的改善措置。",
+      "一票の格差の是正と地域代表性の調整。"
+    ],
+    conflicts: [
+      "形式的平等 vs 実質的平等",
+      "伝統的制度維持 vs 多様な家族観の尊重",
+      "人口比例原則 vs 地域的代表性"
+    ],
+    keywords: ["法の下の平等","合理的区別","差別禁止","同性婚","ジェンダー平等","一票の格差"],
+    classq: [
+      "同性婚を認めない制度は14条違反か。",
+      "クオータ制は逆差別か、それとも平等実現の手段か。",
+      "地方代表性を考慮すると一票の格差はどこまで許容されるか。"
+    ],
+    foot: "平等権では、『同じ扱い』がむしろ不平等の固定化につながる場合がある。",
+    detailCases: [
+      { name:"尊属殺重罰規定違憲判決", point:"家族秩序維持を理由とする刑罰差が14条に反するとされた。" },
+      { name:"非嫡出子相続分違憲決定", point:"出生による不利益取扱いの合理性が厳格に審査された。" },
+      { name:"一票の格差判例群", point:"投票価値の平等と国会裁量の関係を継続的に問う代表領域である。" }
+    ],
+    detailConflicts: [
+      "合理的区別審査で足りるとする立場",
+      "差別類型に応じて厳格審査を強める立場",
+      "実質的平等実現のため積極的是正措置を肯定する立場",
+      "家族制度や地域代表性への制度的配慮を重視する立場"
+    ],
+    laws: [
+      "憲法14条：法の下の平等",
+      "憲法24条：家族・婚姻に関する個人の尊厳と両性の本質的平等",
+      "公職選挙法：選挙区配分と一票の格差",
+      "男女共同参画関連法政策"
+    ],
+    lawPopups: {
+      "憲法14条：法の下の平等":"合理性のない差別的取扱いを禁止する基礎条文である。",
+      "憲法24条：家族・婚姻に関する個人の尊厳と両性の本質的平等":"家族法領域における平等論の重要根拠である。",
+      "公職選挙法：選挙区配分と一票の格差":"投票価値の平等と地域代表性の調整が問題となる。",
+      "男女共同参画関連法政策":"形式的平等を超えた制度的是正措置の文脈で参照される。"
+    },
+    checks: [
+      "形式的平等と実質的平等の違いを説明できるか。",
+      "同性婚やクオータ制を14条・24条の両面から論じられるか。",
+      "一票の格差で『違憲状態』概念の意味を説明できるか。"
+    ],
+    route: [
+      { title:"差別類型把握", body:"属性差別か制度設計差か、投票価値差かを区別する。" },
+      { title:"審査枠組み", body:"単なる合理性審査か、より厳格な審査かを設定する。" },
+      { title:"現実不利益の検討", body:"形式的平等が実質的不平等を固定していないかを見る。" },
+      { title:"結論", body:"差異のある者を同じに扱うことがかえって平等に反する場合を明示する。" }
+    ],
+    compare: [
+      { title:"尊属殺重罰規定違憲判決", body:"家族秩序という抽象目的だけでは差別的取扱いを支えられないとした。" },
+      { title:"非嫡出子相続分違憲決定", body:"本人に責任のない属性による不利益を厳しく審査した。" },
+      { title:"一票の格差判例群", body:"違憲と直ちに断じず『違憲状態』で漸進的是正を促す構造が特徴である。" }
+    ],
+    magi: [
+      { title:"MELCHIOR / 権利保障", body:"差別禁止と個人の尊厳を最優先に考える視点である。" },
+      { title:"BALTHASAR / 公共利益", body:"制度安定性、地域代表性、家族制度維持などを重視する視点である。" },
+      { title:"CASPER / 制度運用", body:"立法府にどこまで裁量を認めるか、是正方法をどう設計するかの視点である。" }
+    ]
+  },
+
+  welfare: {
+    sys: "ISSUE 04 / ARTICLE 25",
+    title: "生存権と社会保障",
+    article: "憲法25条　健康で文化的な最低限度の生活",
+    overview: "貧困、孤立、ケア負担、デジタル排除の拡大により、25条が保障する生活の中身が再び中心的問題となっている。",
+    question: "最低限度の生活保障は政策裁量の問題にとどまるのか、それとも具体的権利として司法的に争えるのか。",
+    points: [
+      "生活保護基準引下げの適法性。",
+      "ヤングケアラーや孤立状態にある人への公的支援。",
+      "デジタル行政化のもとでのIT弱者保護。"
+    ],
+    conflicts: [
+      "財政制約 vs 実効的生活保障",
+      "自己責任論 vs 社会的連帯",
+      "行政効率化 vs 包摂的アクセス"
+    ],
+    keywords: ["生存権","社会保障","生活保護","ヤングケアラー","孤立問題","デジタルデバイド"],
+    classq: [
+      "『文化的な生活』には何が含まれるか。",
+      "デジタル化は新たな排除を生んでいないか。",
+      "25条に基づく司法審査はどこまで可能か。"
+    ],
+    foot: "25条論は、福祉国家の理念と政策裁量・財政制約との衝突点に位置する。",
+    detailCases: [
+      { name:"朝日訴訟", point:"25条の法的性格をめぐり、抽象的権利説・具体的権利説の対立を考える代表例である。" },
+      { name:"堀木訴訟", point:"社会保障立法に広い立法裁量を認める考え方が示された。" },
+      { name:"生活保護基準引下げ訴訟群", point:"基準改定の合理性、統計処理、行政裁量統制が争点となる。" }
+    ],
+    detailConflicts: [
+      "25条をプログラム規定的に理解する立場",
+      "具体的権利性をより強く認める立場",
+      "立法・行政裁量を広く認める立場",
+      "最低生活保障の実効性確保のため司法統制を強める立場"
+    ],
+    laws: [
+      "憲法25条：生存権",
+      "生活保護法：最低生活保障制度",
+      "児童福祉法・介護保険法等：ケア支援制度",
+      "行政手続・デジタル行政政策との接続"
+    ],
+    lawPopups: {
+      "憲法25条：生存権":"最低生活保障を定めるが、その司法上の権利性の程度が争われる。",
+      "生活保護法：最低生活保障制度":"25条を具体化する中心法であり、保護基準設定の合理性が争点となる。",
+      "児童福祉法・介護保険法等：ケア支援制度":"生活保障は現金給付だけでなくケア制度とも結びつく。",
+      "行政手続・デジタル行政政策との接続":"デジタル化によるアクセス障壁も現代的な25条問題となる。"
+    },
+    checks: [
+      "朝日訴訟と堀木訴訟の違いを説明できるか。",
+      "『健康で文化的』の内容を現代社会に即して考えられるか。",
+      "デジタル・デバイドを25条問題として再構成できるか。"
+    ],
+    route: [
+      { title:"権利性把握", body:"25条を抽象的指針とみるか、具体的権利とみるかを定める。" },
+      { title:"裁量審査", body:"立法・行政にどこまで広い裁量を認めるかを検討する。" },
+      { title:"現代化", body:"衣食住だけでなく通信・接続・ケアへのアクセスも生活水準に含める。" },
+      { title:"結論", body:"最低生活保障の実効性を失わせる制度は、広い裁量の下でも統制対象となる。" }
+    ],
+    compare: [
+      { title:"朝日訴訟", body:"25条の権利性をめぐる原型的対立を示す。" },
+      { title:"堀木訴訟", body:"福祉立法には広い裁量を認める傾向を示す。" },
+      { title:"生活保護基準引下げ訴訟群", body:"統計処理や専門技術判断にも司法統制が及ぶ余地を検討する。" }
+    ],
+    magi: [
+      { title:"MELCHIOR / 権利保障", body:"最低生活の実効的保障を重視し、排除を強く問題視する。" },
+      { title:"BALTHASAR / 公共利益", body:"財政制約や制度持続可能性を考慮する視点である。" },
+      { title:"CASPER / 制度運用", body:"給付設計、窓口運用、デジタル化のアクセス確保を重視する視点である。" }
+    ]
+  },
+
+  peace: {
+    sys: "ISSUE 05 / ARTICLE 9",
+    title: "平和主義",
+    article: "憲法9条　戦争放棄、戦力不保持、交戦権否認",
+    overview: "安全保障環境の変化を背景に、自衛隊の位置づけ、安保法制、反撃能力の保有などが9条解釈の最大論点となっている。",
+    question: "自衛のための実力保持は、9条の趣旨に整合する限定的例外か、それとも文言を超えた拡張なのか。",
+    points: [
+      "自衛隊の憲法上の位置づけと明記改憲案。",
+      "安保法制による集団的自衛権行使の範囲。",
+      "敵基地攻撃能力（反撃能力）と専守防衛の関係。"
+    ],
+    conflicts: [
+      "現実的安全保障対応 vs 厳格な平和主義",
+      "政府解釈の積み上げ vs 明文改憲",
+      "抑止力強化 vs 緊張の激化"
+    ],
+    keywords: ["平和主義","自衛隊","安保法制","集団的自衛権","専守防衛","反撃能力"],
+    classq: [
+      "9条の理念を維持しながら安全保障環境の変化に対応できるか。",
+      "解釈改憲と明文改憲のどちらが立憲主義に適合的か。",
+      "反撃能力保有は防衛の範囲内か。"
+    ],
+    foot: "9条論は、国家の安全保障と立憲的自己拘束をどう両立させるかという根本問題である。",
+    detailCases: [
+      { name:"砂川事件", point:"統治行為論や安全保障問題への司法審査の限界を考えるうえで重要である。" },
+      { name:"長沼ナイキ訴訟", point:"自衛隊の憲法適合性をめぐる判断枠組みが注目される。" },
+      { name:"百里基地訴訟", point:"自衛隊・基地問題と住民の利益、司法審査の射程が争点となる。" }
+    ],
+    detailConflicts: [
+      "必要最小限度の自衛力は合憲とする政府解釈",
+      "9条文言から自衛隊違憲性を強く指摘する立場",
+      "安全保障問題への司法審査は抑制的であるべきとする立場",
+      "統治行為論の過度な適用を批判する立場"
+    ],
+    laws: [
+      "憲法9条：平和主義",
+      "自衛隊法：自衛隊の組織・任務",
+      "安全保障関連法：集団的自衛権関連",
+      "防衛三文書等の政策資料"
+    ],
+    lawPopups: {
+      "憲法9条：平和主義":"国家の武力行使を強く制約するが、自衛の範囲をどう解するかが最大の争点である。",
+      "自衛隊法：自衛隊の組織・任務":"現行安全保障体制の法的基盤であり、9条解釈との関係が問われる。",
+      "安全保障関連法：集団的自衛権関連":"限定的集団的自衛権行使を可能にした法制として議論の核心にある。",
+      "防衛三文書等の政策資料":"専守防衛や反撃能力の具体像を理解する素材となる。"
+    },
+    checks: [
+      "砂川事件の意義と限界を説明できるか。",
+      "9条解釈と立憲主義の関係を整理できるか。",
+      "反撃能力を専守防衛の中でどう評価するか検討できるか。"
+    ],
+    route: [
+      { title:"文言確認", body:"戦争放棄・戦力不保持・交戦権否認の三要素を基礎に置く。" },
+      { title:"解釈構成", body:"自衛権の固有性から必要最小限度の実力保持を導くかを検討する。" },
+      { title:"個別制度適用", body:"集団的自衛権、反撃能力、海外派遣が必要最小限度を超えないかをみる。" },
+      { title:"結論", body:"現実対応を認めるとしても、文言逸脱を避ける歯止めの明示が不可欠である。" }
+    ],
+    compare: [
+      { title:"砂川事件", body:"安全保障分野への司法審査抑制の象徴的判例である。" },
+      { title:"長沼ナイキ訴訟", body:"自衛隊・防衛施設の合憲性判断をめぐる理論的素材を提供する。" },
+      { title:"百里基地訴訟", body:"基地問題を通じて住民利益と安全保障判断の距離を考えさせる。" }
+    ],
+    magi: [
+      { title:"MELCHIOR / 権利保障", body:"立憲主義的自己拘束と平和主義理念を重視する視点である。" },
+      { title:"BALTHASAR / 公共利益", body:"国民保護、抑止力、国際安全保障環境への対応を重視する視点である。" },
+      { title:"CASPER / 制度運用", body:"解釈変更の手続的正当性と国会・司法の統制を問う視点である。" }
+    ]
+  },
+
+  governance: {
+    sys: "ISSUE 06 / CHAPTER 4-8 / ARTICLE 92",
+    title: "統治機構・緊急事態",
+    article: "憲法第4章〜第8章、92条　国会・内閣・司法・財政・地方自治",
+    overview: "災害、感染症、人口減少社会において、迅速な国家対応と民主的統制の両立が統治機構の主要課題となっている。",
+    question: "非常時のために権限を強化する仕組みは必要か、それとも権力集中の危険が大きすぎるか。",
+    points: [
+      "緊急事態条項新設の是非。",
+      "災害・感染症対応における立法・行政・司法の役割分担。",
+      "参議院の合区と地方自治・地域代表性の問題。"
+    ],
+    conflicts: [
+      "迅速な危機対応 vs 権力濫用の抑制",
+      "例外状態の必要性 vs 平時の立憲主義",
+      "人口比例原則 vs 地方の声の保障"
+    ],
+    keywords: ["緊急事態条項","権力分立","立憲主義","例外状態","合区","地方自治"],
+    classq: [
+      "緊急時にこそ憲法的統制を強めるべきではないか。",
+      "合区は地方の代表性を損なうか。",
+      "非常時に司法審査はどの程度機能すべきか。"
+    ],
+    foot: "統治機構論では、効率性の名の下に立憲主義が侵食されない仕組みが重要である。",
+    detailCases: [
+      { name:"在外邦人選挙権訴訟", point:"統治制度設計に対する司法審査の役割を考える素材となる。" },
+      { name:"一票の格差・参議院合区関連判例群", point:"人口比例原則と地域代表性の調整が問われる。" },
+      { name:"感染症・災害対応の制度運用事例", point:"緊急事態条項がなくてもどこまで対応可能かを検討する素材となる。" }
+    ],
+    detailConflicts: [
+      "緊急事態条項を明文化すべきとする立場",
+      "現行法制で対応可能であり改憲不要とする立場",
+      "非常時こそ国会統制と司法審査を維持すべきとする立場",
+      "地方自治と全国的統一対応の均衡を重視する立場"
+    ],
+    laws: [
+      "憲法41条・65条・76条：国会・内閣・司法",
+      "憲法92条：地方自治",
+      "災害対策基本法・感染症関連法制",
+      "公職選挙法：参議院選挙制度"
+    ],
+    lawPopups: {
+      "憲法41条・65条・76条：国会・内閣・司法":"権力分立の基本骨格を示し、非常時でも相互統制が失われてはならない。",
+      "憲法92条：地方自治":"地方自治の本旨から、地域意思の保障が導かれる。",
+      "災害対策基本法・感染症関連法制":"緊急事態条項がなくても対応可能な法制度の厚みを示す。",
+      "公職選挙法：参議院選挙制度":"合区問題や代表性の制度設計と結びつく。"
+    },
+    checks: [
+      "例外状態で立憲主義がなぜ危機に陥るか説明できるか。",
+      "緊急事態条項の必要性と危険性を双方から論じられるか。",
+      "合区問題を平等原則と地方自治の交点として整理できるか。"
+    ],
+    route: [
+      { title:"危機認定", body:"本当に平時法制では対応できない危機なのかを確認する。" },
+      { title:"権限設計", body:"権限集中の範囲、期間、事後統制、司法審査の可否を設計する。" },
+      { title:"地方・代表性検討", body:"全国一律対応と地方自治・地域代表性の関係を精査する。" },
+      { title:"結論", body:"例外状態を認める場合でも、平時の立憲主義的コントロールを外してはならない。" }
+    ],
+    compare: [
+      { title:"在外邦人選挙権訴訟", body:"制度設計領域でも司法審査が及び得ることを示す。" },
+      { title:"参議院合区判例群", body:"人口比例と地方代表性の間で、裁判所が直ちに制度無効としない傾向を示す。" },
+      { title:"危機対応制度運用例", body:"現行法での対応可能性を検討する素材として機能する。" }
+    ],
+    magi: [
+      { title:"MELCHIOR / 権利保障", body:"非常時でも権利制約を最小化し、統制を失わない視点である。" },
+      { title:"BALTHASAR / 公共利益", body:"迅速な危機対応と全国的統一措置の必要性を重視する視点である。" },
+      { title:"CASPER / 制度運用", body:"国会関与、期間制限、司法審査、地方自治との接続を重視する視点である。" }
+    ]
+  },
+
+  environment: {
+    sys: "NEW RIGHT 01 / ARTICLES 13 & 25",
+    title: "環境権",
+    article: "憲法13条・25条を根拠に議論される新しい人権",
+    overview: "良好な環境の中で生活する利益を、憲法上の権利として把握する考え方である。公害問題から出発し、近年では気候変動、再開発、生活環境の侵害まで含めた広い争点を持つ。",
+    question: "人は『良好な環境で生きること』を、国家に対して権利として主張できるのか。",
+    points: [
+      "公害・開発・騒音・大気汚染など生活環境侵害への法的対抗。",
+      "気候変動対策の不十分さを、権利侵害として捉えられるか。",
+      "13条の人格的利益と25条の生活保障を結びつけて環境権を構成できるか。"
+    ],
+    conflicts: [
+      "経済活動・開発利益 vs 良好な環境の保持",
+      "政策目標としての環境保護 vs 具体的権利性",
+      "世代間公平 vs 現在世代のコスト負担"
+    ],
+    keywords: ["環境権","人格権","公害","気候変動","持続可能性","生活環境"],
+    classq: [
+      "環境権は独立した憲法上の権利といえるか。",
+      "気候変動対策の不十分さを司法審査に乗せられるか。",
+      "開発と環境保全の調整基準は何か。"
+    ],
+    foot: "環境権は、従来の自由権中心の憲法観を超え、生活環境そのものを権利論に取り込む試みである。",
+    detailCases: [
+      { name:"四日市ぜんそく訴訟", point:"公害被害と企業・行政責任を考える代表例である。" },
+      { name:"大阪国際空港訴訟", point:"騒音被害、差止め、公共性の調整が問題となった。" },
+      { name:"各種気候訴訟の比較素材", point:"気候変動対策義務を権利論・将来世代利益の観点から捉える動きがある。" }
+    ],
+    detailConflicts: [
+      "環境利益を人格権や生存権の一部として保護する立場",
+      "独立した環境権として承認すべきとする立場",
+      "環境問題は政策判断であり権利化に慎重な立場",
+      "将来世代の利益を現行憲法論へどう組み込むかを重視する立場"
+    ],
+    laws: [
+      "憲法13条：人格的利益の基礎",
+      "憲法25条：生活環境保障との接続",
+      "環境基本法・公害関係法制",
+      "地方自治体の環境条例・アセス制度"
+    ],
+    lawPopups: {
+      "憲法13条：人格的利益の基礎":"環境利益を人格権的利益として位置づける際の基礎となる。",
+      "憲法25条：生活環境保障との接続":"健康で文化的な生活の前提として環境を取り込む発想につながる。",
+      "環境基本法・公害関係法制":"政策法制として環境保全を具体化するが、憲法上の権利性とは別問題である。",
+      "地方自治体の環境条例・アセス制度":"地域レベルで環境利益を先行的に具体化する実務領域である。"
+    },
+    checks: [
+      "環境権を既存条文からどう導くか説明できるか。",
+      "公害型訴訟と気候訴訟の違いを比較できるか。",
+      "環境保護を権利論と政策論の双方から整理できるか。"
+    ],
+    route: [
+      { title:"利益の特定", body:"健康被害、騒音、景観、気候リスクなど侵害される環境利益を具体化する。" },
+      { title:"権利構成", body:"人格権、生存権、独立環境権のどれで構成するかを定める。" },
+      { title:"審査", body:"公共性や開発利益と比較しつつ、被害の深刻性と回避可能性をみる。" },
+      { title:"結論", body:"権利性を強く認めにくい場合でも、人格権侵害や行政裁量統制の形で救済余地を探る。" }
+    ],
+    compare: [
+      { title:"四日市ぜんそく訴訟", body:"公害被害に対し具体的な損害救済が前面化した。" },
+      { title:"大阪国際空港訴訟", body:"差止めと公共性調整の難しさが表れる。" },
+      { title:"気候訴訟比較", body:"将来世代利益や政策不作為をどこまで権利侵害化できるかが新しい焦点である。" }
+    ],
+    magi: [
+      { title:"MELCHIOR / 権利保障", body:"良好な環境を人格的・生活的利益として強く保護する視点である。" },
+      { title:"BALTHASAR / 公共利益", body:"経済活動、エネルギー安定供給、開発利益との調整を重視する視点である。" },
+      { title:"CASPER / 制度運用", body:"条例、アセス、行政訴訟、差止め要件など実装面を問う視点である。" }
+    ]
+  },
+
+  rightToKnow: {
+    sys: "NEW RIGHT 02 / ARTICLE 21",
+    title: "知る権利",
+    article: "憲法21条を根拠に議論される新しい人権",
+    overview: "知る権利は、表現の自由の受け手の側面を重視し、国民が政治・行政・社会に関する情報へアクセスする利益を保障する考え方である。",
+    question: "国民は、国家や公的機関に対し、情報の公開と説明をどこまで求めることができるのか。",
+    points: [
+      "情報公開制度と民主的統制の基盤としての位置づけ。",
+      "報道の自由、取材の自由との関係。",
+      "誤情報・情報操作時代における『正確な情報へのアクセス』の保障。"
+    ],
+    conflicts: [
+      "国家秘密・安全保障 vs 情報公開",
+      "個人情報保護 vs 公的説明責任",
+      "自由な報道活動 vs 情報統制"
+    ],
+    keywords: ["知る権利","情報公開","報道の自由","取材の自由","民主的統制","説明責任"],
+    classq: [
+      "知る権利は21条からどのように導かれるのか。",
+      "国家秘密保護と知る権利の調整はどうあるべきか。",
+      "フェイクニュース時代に、知る権利はどのような意味を持つか。"
+    ],
+    foot: "知る権利は、発信の自由だけでなく受信・アクセスの自由を重視することで、民主主義の情報基盤を支える。",
+    detailCases: [
+      { name:"博多駅テレビフィルム提出命令事件", point:"報道の自由・取材の自由の意義を考える素材である。" },
+      { name:"外務省秘密電文漏えい事件（西山事件）", point:"国家秘密と取材活動・国民の知る利益の緊張関係が表れる。" },
+      { name:"情報公開訴訟・文書不開示争点", point:"行政文書開示義務と不開示事由の統制を検討する素材である。" }
+    ],
+    detailConflicts: [
+      "知る権利を21条から強く導く立場",
+      "報道の自由を通じた間接保障にとどめる立場",
+      "国家機密や外交・安全保障上の非公開を広く認める立場",
+      "説明責任・民主的統制のため公開範囲を拡張すべきとする立場"
+    ],
+    laws: [
+      "憲法21条：表現の自由",
+      "情報公開法：行政文書開示請求",
+      "個人情報保護法：開示と保護の調整",
+      "報道・取材に関する判例法理"
+    ],
+    lawPopups: {
+      "憲法21条：表現の自由":"発信だけでなく受信・アクセスの自由を支える根拠として知る権利が論じられる。",
+      "情報公開法：行政文書開示請求":"国民の情報アクセスを制度的に具体化する中心法である。",
+      "個人情報保護法：開示と保護の調整":"公開と保護の衝突を具体的に調整する。",
+      "報道・取材に関する判例法理":"報道の自由を通じて知る権利が間接的に支えられる場合が多い。"
+    },
+    checks: [
+      "知る権利と表現の自由の関係を説明できるか。",
+      "国家秘密・個人情報保護との調整構造を示せるか。",
+      "誤情報時代の知る権利を『アクセスの質』まで含めて考えられるか。"
+    ],
+    route: [
+      { title:"根拠確認", body:"21条の発信の自由から、受信・アクセス利益を導く構成を確認する。" },
+      { title:"制度接続", body:"情報公開法や報道の自由を媒介として、具体的保障水準を定める。" },
+      { title:"制約審査", body:"安全保障、秘密保持、個人情報保護との調整を行う。" },
+      { title:"結論", body:"民主的統制に不可欠な情報については、公開方向で厳格に考えるべきと整理する。" }
+    ],
+    compare: [
+      { title:"博多駅テレビフィルム提出命令事件", body:"報道の自由の重要性を認めつつ、絶対保障ではないとした。" },
+      { title:"西山事件", body:"国家秘密と取材活動の衝突が鋭く現れた。" },
+      { title:"情報公開訴訟群", body:"行政文書の不開示理由をどこまで裁判所が統制するかが焦点となる。" }
+    ],
+    magi: [
+      { title:"MELCHIOR / 権利保障", body:"国民の情報アクセスを民主政の基盤として重視する視点である。" },
+      { title:"BALTHASAR / 公共利益", body:"秘密保持、安全保障、個人情報保護を重視する視点である。" },
+      { title:"CASPER / 制度運用", body:"開示請求制度、不開示事由審査、報道実務の透明性を問う視点である。" }
+    ]
+  }
+};
+
+const overlay = document.getElementById("overlay");
+const mapScreen = document.getElementById("mapScreen");
+const detailScreen = document.getElementById("detailScreen");
+const modeScreen = document.getElementById("modeScreen");
+const nodes = document.querySelectorAll(".node, .center-node");
+const backBtn = document.getElementById("backBtn");
+const nextBtn = document.getElementById("nextBtn");
+const mapBackBtn = document.getElementById("mapBackBtn");
+const alertFlash = document.getElementById("alertFlash");
+const miniPop = document.getElementById("miniPop");
+const miniPopTitle = document.getElementById("miniPopTitle");
+const miniPopBody = document.getElementById("miniPopBody");
+const miniPopClose = document.getElementById("miniPopClose");
+
+const ovSys = document.getElementById("ovSys");
+const ovTitle = document.getElementById("ovTitle");
+const ovArticle = document.getElementById("ovArticle");
+const ovOverview = document.getElementById("ovOverview");
+const ovQuestion = document.getElementById("ovQuestion");
+const ovPoints = document.getElementById("ovPoints");
+const ovConflicts = document.getElementById("ovConflicts");
+const ovKeywords = document.getElementById("ovKeywords");
+const ovClass = document.getElementById("ovClass");
+const ovFoot = document.getElementById("ovFoot");
+
+const detailPhaseLabel = document.getElementById("detailPhaseLabel");
+const dSys = document.getElementById("dSys");
+const dTitle = document.getElementById("dTitle");
+const dArticle = document.getElementById("dArticle");
+const dStatus = document.getElementById("dStatus");
+const dCases = document.getElementById("dCases");
+const dConflicts = document.getElementById("dConflicts");
+const dLaws = document.getElementById("dLaws");
+const dOverview = document.getElementById("dOverview");
+const dChecks = document.getElementById("dChecks");
+const bottomNote = document.getElementById("bottomNote");
+
+const modePhaseLabel = document.getElementById("modePhaseLabel");
+const mSys = document.getElementById("mSys");
+const mTitle = document.getElementById("mTitle");
+const mArticle = document.getElementById("mArticle");
+const mStatus = document.getElementById("mStatus");
+const mLeftTitle = document.getElementById("mLeftTitle");
+const mRightTitle = document.getElementById("mRightTitle");
+const mLeftBody = document.getElementById("mLeftBody");
+const mRightBody = document.getElementById("mRightBody");
+const modeBottomNote = document.getElementById("modeBottomNote");
+const modeBackDetailBtn = document.getElementById("modeBackDetailBtn");
+const modeBackMapBtn = document.getElementById("modeBackMapBtn");
+const modeButtons = document.querySelectorAll(".mode-btn");
+
+let currentKey = "core";
+let currentMode = "";
+
+function makeList(target, items){
+  target.innerHTML = "";
+  items.forEach(text => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    target.appendChild(li);
+  });
+}
+
+function pulseAlert(){
+  alertFlash.classList.remove("run");
+  void alertFlash.offsetWidth;
+  alertFlash.classList.add("run");
+}
+
+function setActiveNode(key){
+  nodes.forEach(n => n.classList.toggle("active", n.dataset.key === key));
+}
+
+function openOverlay(key){
+  const d = issueData[key];
+  if(!d) return;
+  currentKey = key;
+  setActiveNode(key);
+
+  ovSys.textContent = d.sys;
+  ovTitle.textContent = d.title;
+  ovArticle.textContent = d.article;
+  ovOverview.textContent = d.overview;
+  ovQuestion.textContent = d.question;
+  makeList(ovPoints, d.points);
+  makeList(ovConflicts, d.conflicts);
+  makeList(ovKeywords, d.keywords);
+  makeList(ovClass, d.classq);
+  ovFoot.textContent = d.foot;
+
+  pulseAlert();
+  overlay.classList.add("show");
+}
+
+function closeOverlay(){
+  overlay.classList.remove("show");
+  pulseAlert();
+}
+
+function hideMiniPop(){
+  miniPop.classList.remove("show");
+}
+
+function showMiniPop(text, anchor){
+  miniPopTitle.textContent = "ARTICLE MINI POPUP";
+  miniPopBody.textContent = text;
+
+  const frameRect = detailScreen.querySelector(".frame").getBoundingClientRect();
+  const rect = anchor.getBoundingClientRect();
+
+  let left = rect.left - frameRect.left + 12;
+  let top = rect.top - frameRect.top + rect.height + 10;
+
+  const maxLeft = frameRect.width - 380;
+  if(left > maxLeft) left = Math.max(16, maxLeft);
+  if(top > frameRect.height - 180) top = rect.top - frameRect.top - 170;
+
+  miniPop.style.left = left + "px";
+  miniPop.style.top = top + "px";
+  miniPop.classList.add("show");
+  pulseAlert();
+}
+
+function renderDetailScreen(key){
+  const d = issueData[key];
+  if(!d) return;
+
+  currentKey = key;
+  setActiveNode(key);
+  hideMiniPop();
+
+  detailPhaseLabel.textContent = `PHASE 02 : ${d.title} / INDEPENDENT DETAIL SCREEN`;
+  dSys.textContent = d.sys;
+  dTitle.textContent = d.title;
+  dArticle.textContent = d.article;
+  dStatus.innerHTML = `
+    STATUS : PHASE 02 ACTIVE<br>
+    CONTENT : CASE / CONFLICT / ARTICLE LINK / CLASS CHECK<br>
+    TARGET NODE : ${d.title}<br>
+    SPECIAL MODES : ROUTE / COMPARE / MAGI / ARTICLE POP
+  `;
+
+  dCases.innerHTML = "";
+  d.detailCases.forEach(c => {
+    const card = document.createElement("div");
+    card.className = "case-card";
+    card.innerHTML = `
+      <div class="case-name">${c.name}</div>
+      <div class="case-point">${c.point}</div>
+    `;
+    dCases.appendChild(card);
+  });
+
+  makeList(dConflicts, d.detailConflicts);
+
+  dLaws.innerHTML = "";
+  d.laws.forEach(law => {
+    const chip = document.createElement("div");
+    chip.className = "law-chip";
+    chip.textContent = law;
+    chip.addEventListener("click", (e) => {
+      const popupText = (d.lawPopups && d.lawPopups[law]) || "この条文・法制度は当該論点の判断枠組みに接続する。";
+      showMiniPop(popupText, e.currentTarget);
+    });
+    dLaws.appendChild(chip);
+  });
+
+  dOverview.textContent = d.overview;
+  makeList(dChecks, d.checks);
+
+  bottomNote.textContent = `${d.title}の各論PHASEである。論点相互接続ラインは削除済みであり、論証ルート表示・判例比較モード・MAGI三分割評価・条文ミニポップアップは、それぞれ独立して動作する。`;
+}
+
+function goToDetailScreen(){
+  overlay.classList.remove("show");
+  modeScreen.classList.add("hidden");
+  renderDetailScreen(currentKey);
+  mapScreen.classList.add("hidden");
+  detailScreen.classList.remove("hidden");
+  pulseAlert();
+}
+
+function returnToMap(){
+  detailScreen.classList.add("hidden");
+  modeScreen.classList.add("hidden");
+  mapScreen.classList.remove("hidden");
+  overlay.classList.remove("show");
+  hideMiniPop();
+  pulseAlert();
+}
+
+function renderCards(target, items, cls, titleCls, bodyCls){
+  target.innerHTML = "";
+  items.forEach(item => {
+    const box = document.createElement("div");
+    box.className = cls;
+    box.innerHTML = `<div class="${titleCls}">${item.title}</div><div class="${bodyCls}">${item.body}</div>`;
+    target.appendChild(box);
+  });
+}
+
+function openMode(mode){
+  const d = issueData[currentKey];
+  if(!d) return;
+  currentMode = mode;
+  hideMiniPop();
+
+  mapScreen.classList.add("hidden");
+  detailScreen.classList.add("hidden");
+  modeScreen.classList.remove("hidden");
+
+  if(mode === "route"){
+    modePhaseLabel.textContent = `PHASE 03 : ${d.title} / 論証ルート表示`;
+    mSys.textContent = "ROUTE DISPLAY MODE";
+    mTitle.textContent = "論証ルート表示";
+    mArticle.textContent = `${d.title} ／ ${d.article}`;
+    mStatus.innerHTML = `
+      STATUS : ROUTE ACTIVE<br>
+      STRUCTURE : 要件 → 基準 → 適用 → 結論<br>
+      INTERFERENCE : NONE
+    `;
+    mLeftTitle.textContent = "論証ステップ";
+    mRightTitle.textContent = "授業用補助観点";
+    renderCards(mLeftBody, d.route || [], "route-step", "r-title", "r-body");
+    renderCards(mRightBody, [
+      { title:"問いの焦点", body:d.question },
+      { title:"主要論点", body:d.points.join(" / ") },
+      { title:"チェックポイント", body:d.checks.join(" / ") }
+    ], "route-step", "r-title", "r-body");
+    modeBottomNote.textContent = "論証ルート表示では、答案構成や口頭説明の順序を整理する。";
+  }
+
+  if(mode === "compare"){
+    modePhaseLabel.textContent = `PHASE 03 : ${d.title} / 判例比較モード`;
+    mSys.textContent = "CASE COMPARE MODE";
+    mTitle.textContent = "判例比較モード";
+    mArticle.textContent = `${d.title} ／ 関連判例比較`;
+    mStatus.innerHTML = `
+      STATUS : COMPARE ACTIVE<br>
+      DISPLAY : PARALLEL CASE ANALYSIS<br>
+      INTERFERENCE : NONE
+    `;
+    mLeftTitle.textContent = "判例比較";
+    mRightTitle.textContent = "対立軸";
+    renderCards(mLeftBody, d.compare || [], "compare-card", "c-title", "c-body");
+    renderCards(mRightBody, d.detailConflicts.map((t, i) => ({ title:`対立軸 ${String(i+1).padStart(2,"0")}`, body:t })), "compare-card", "c-title", "c-body");
+    modeBottomNote.textContent = "判例比較モードでは、射程・審査密度・制度配慮の違いを見比べる。";
+  }
+
+  if(mode === "magi"){
+    modePhaseLabel.textContent = `PHASE 03 : ${d.title} / MAGI三分割評価`;
+    mSys.textContent = "MAGI TRIPLE EVALUATION";
+    mTitle.textContent = "MAGI三分割評価";
+    mArticle.textContent = `${d.title} ／ 権利保障・公共利益・制度運用`;
+    mStatus.innerHTML = `
+      STATUS : MAGI ACTIVE<br>
+      UNIT : MELCHIOR / BALTHASAR / CASPER<br>
+      INTERFERENCE : NONE
+    `;
+    mLeftTitle.textContent = "三分割評価";
+    mRightTitle.textContent = "総合判断";
+    renderCards(mLeftBody, d.magi || [], "magi-card", "g-title", "g-body");
+    renderCards(mRightBody, [
+      { title:"総合コメント", body:`${d.title}では、単一の価値だけでなく、権利保障・公共利益・制度運用の三層を分けて考えることで、結論の理由づけが明確になる。` },
+      { title:"授業での使い方", body:"三分割のどこに重心を置くかで、判例評価・学説評価・制度提案の方向が変わる。" },
+      { title:"注意点", body:"一つの評価軸だけで結論を固定せず、三層の緊張関係を示すことが重要である。" }
+    ], "magi-card", "g-title", "g-body");
+    modeBottomNote.textContent = "MAGI三分割評価は、論点を多面的に評価するための補助モードである。";
+  }
+
+  if(mode === "article"){
+    modePhaseLabel.textContent = `PHASE 03 : ${d.title} / 条文ガイド`;
+    mSys.textContent = "ARTICLE GUIDE MODE";
+    mTitle.textContent = "条文ミニポップアップ・条文ガイド";
+    mArticle.textContent = `${d.title} ／ 条文・関連法規の整理`;
+    mStatus.innerHTML = `
+      STATUS : ARTICLE GUIDE ACTIVE<br>
+      DISPLAY : LAW SUMMARY / POPUP SUPPORT<br>
+      INTERFERENCE : NONE
+    `;
+    mLeftTitle.textContent = "条文・法規の要約";
+    mRightTitle.textContent = "ポップアップ利用案内";
+    const lawCards = d.laws.map(law => ({
+      title: law,
+      body: (d.lawPopups && d.lawPopups[law]) || "当該論点と接続する関連規範である。"
+    }));
+    renderCards(mLeftBody, lawCards, "compare-card", "c-title", "c-body");
+    renderCards(mRightBody, [
+      { title:"各論PHASEでの使い方", body:"各論PHASEの『条文リンク・関連規範』欄で各チップをクリックすると、局所的なミニポップアップが表示される。" },
+      { title:"非干渉設計", body:"ポップアップは小型表示であり、各論パネルや遷移ボタンの上に全面的に被らないよう位置調整される。" },
+      { title:"教育効果", body:"条文の全文暗記ではなく、どの条文が何の論点に接続するかを短時間で確認できる。" }
+    ], "compare-card", "c-title", "c-body");
+    modeBottomNote.textContent = "条文ガイドでは、条文リンクの意味づけを簡潔に把握できる。";
+  }
+
+  pulseAlert();
+}
+
+nodes.forEach(node => {
+  node.addEventListener("click", () => openOverlay(node.dataset.key));
+});
+
+backBtn.addEventListener("click", closeOverlay);
+nextBtn.addEventListener("click", goToDetailScreen);
+mapBackBtn.addEventListener("click", returnToMap);
+miniPopClose.addEventListener("click", hideMiniPop);
+
+modeButtons.forEach(btn => {
+  btn.addEventListener("click", () => openMode(btn.dataset.mode));
+});
+
+modeBackDetailBtn.addEventListener("click", () => {
+  modeScreen.classList.add("hidden");
+  detailScreen.classList.remove("hidden");
+  pulseAlert();
+});
+
+modeBackMapBtn.addEventListener("click", returnToMap);
+
+overlay.addEventListener("click", (e) => {
+  if(e.target === overlay) closeOverlay();
+});
+
+document.addEventListener("click", (e) => {
+  if(miniPop.classList.contains("show")){
+    const insidePop = miniPop.contains(e.target);
+    const isLawChip = e.target.classList && e.target.classList.contains("law-chip");
+    if(!insidePop && !isLawChip){
+      hideMiniPop();
+    }
+  }
+});
+
+window.addEventListener("keydown", (e) => {
+  if(e.key === "Escape"){
+    if(!modeScreen.classList.contains("hidden")){
+      modeScreen.classList.add("hidden");
+      detailScreen.classList.remove("hidden");
+      pulseAlert();
+      return;
+    }
+    if(!detailScreen.classList.contains("hidden")){
+      if(miniPop.classList.contains("show")){
+        hideMiniPop();
+      }else{
+        returnToMap();
+      }
+      return;
+    }
+    if(overlay.classList.contains("show")){
+      closeOverlay();
+    }
+  }
+});
+// ===== モーダル制御 START =====
+
+// DOM読み込み後に安全に取得
+document.addEventListener("DOMContentLoaded", function(){
+
+  const modal = document.getElementById("detailModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBody = document.getElementById("modalBody");
+  const modalClose = document.getElementById("modalClose");
+
+  if(modalClose){
+    modalClose.onclick = () => modal.classList.remove("show");
+  }
+
+  // グローバル関数
+  window.openModal = function(title, html){
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    modal.classList.add("show");
+  };
+
+});
+
+// 動的要素にも効くクリック処理
+document.addEventListener("click", function(e){
+
+  const modal = document.getElementById("detailModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBody = document.getElementById("modalBody");
+
+  // ■ パネルクリック
+  const panel = e.target.closest(".panel");
+  if(panel){
+    modalTitle.textContent = panel.querySelector("h3")?.textContent || "";
+    modalBody.innerHTML = panel.innerHTML;
+    modal.classList.add("show");
+    return;
+  }
+
+  // ■ 判例カード
+  const card = e.target.closest(".case-card");
+  if(card){
+    modalTitle.textContent = card.querySelector(".case-name")?.textContent || "";
+    modalBody.innerHTML = `<p>${card.querySelector(".case-point")?.textContent || ""}</p>`;
+    modal.classList.add("show");
+    return;
+  }
+
+  // ■ 条文チップ
+  if(e.target.classList.contains("law-chip")){
+    modalTitle.textContent = "条文解説";
+    modalBody.innerHTML = `<p>${e.target.textContent}</p>`;
+    modal.classList.add("show");
+    return;
+  }
+
+  // ■ 閉じる
+  if(e.target.id === "modalClose"){
+    modal.classList.remove("show");
+  }
+
+});
+
+</script>
+<!-- ===== モーダル追加 START ===== -->
+<div class="modal" id="detailModal">
+  <div class="modal-content">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <button id="modalClose">CLOSE</button>
+  </div>
+</div>
+<!-- ===== モーダル追加 END ===== -->
+</body>
+</html>
